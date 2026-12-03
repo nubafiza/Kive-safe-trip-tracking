@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KIVE - Track Someone</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        .tracker-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .tracker-container h1 {
+            color: #182238;
+            margin-bottom: 12px;
+        }
+
+        .tracker-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .tracker-form input {
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+            width: 230px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .tracker-form button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .tracker-form button:hover {
+            background: #1d4ed8;
+        }
+
+        #trackStatus {
+            margin: 20px 0;
+            color: #182238;
+            overflow-wrap: anywhere;
+        }
+
+        #map {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            margin-top: 20px;
+            background: #eee;
+        }
+
+        .danger-alert {
+            display: none;
+            margin: 20px auto;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+            text-align: center;
+            border-radius: 12px;
+            background: #ffe5e5;
+            border: 2px solid #ff3333;
+            color: #b30000;
+            font-size: 18px;
+        }
+
+        .danger-alert p {
+            margin-bottom: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .tracker-container {
+                margin: 15px;
+                padding: 20px 14px;
+            }
+
+            #map {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="tracker-container">
+
+        <h1>🔍 Track Someone</h1>
+
+        <p>
+            Enter the six-character tracking code shared by the traveler
+            to view their available live location.
+        </p>
+
+        <!-- Tracking Code Form -->
+        <form
+            class="tracker-form"
+            onsubmit="event.preventDefault(); trackLocation();"
+        >
+            <input
+                type="text"
+                id="trackingInput"
+                placeholder="Enter 6-character code"
+                maxlength="6"
+                minlength="6"
+                pattern="[A-Za-z0-9]{6}"
+                autocomplete="off"
+                aria-label="Six-character tracking code"
+                required
+            >
+
+            <button type="submit">
+                📍 Track Location
+            </button>
+        </form>
+
+        <!-- Tracking Status -->
+        <p id="trackStatus" role="status" aria-live="polite">
+            Enter a tracking code to begin.
+        </p>
+
+        <!-- Live Map -->
+        <div id="map" aria-label="Traveler's live location map"></div>
+
+        <!-- Danger Alert: Updated by script.js -->
+        <div
+            id="dangerAlert"
+            class="danger-alert"
+            role="alert"
+            aria-live="assertive"
+        >
+            🚨 <strong>DANGER ALERT</strong>
+            <p>
+                The person you are tracking has activated a safety alert.
+            </p>
+        </div>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+
+    </main>
+
+    <!-- Leaflet Map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Firebase Compat Libraries -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js"></script>
+    <!-- Your Existing JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

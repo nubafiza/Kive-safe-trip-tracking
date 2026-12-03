@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KIVE - Start Trip</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>KIVE</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="trip-page">
+
+            <div class="page-badge">
+                🛡️ SAFE TRIP
+            </div>
+
+            <h1>Start Your Safe Trip 📍</h1>
+
+            <p class="page-description">
+                Create a temporary safety session and share
+                your journey with someone you trust.
+            </p>
+
+            <div class="trip-card">
+
+                <!-- TRIP INFORMATION -->
+                <h2>Trip Information</h2>
+                <!-- TRAVELLER NAME -->
+<label for="travellerName" class="form-label">
+    👤 Your name
+</label>
+
+<input
+    type="text"
+    id="travellerName"
+    class="trip-input"
+    placeholder="Enter your name"
+    autocomplete="name"
+>
+
+                <p class="code-info">
+                    Enter your journey details before starting.
+                </p>
+
+                <!-- DESTINATION -->
+                <label for="destination" class="form-label">
+                    📍 Where are you going?
+                </label>
+
+                <input
+                    type="text"
+                    id="destination"
+                    class="trip-input"
+                    placeholder="Example: Home"
+                >
+
+                <!-- ARRIVAL TIME -->
+                <label for="arrivalTime" class="form-label">
+                    ⏰ Expected arrival time
+                </label>
+
+                <input
+                    type="datetime-local"
+                    id="arrivalTime"
+                    class="trip-input"
+                >
+
+                <!-- TRUSTED PERSON -->
+                <label for="trustedName" class="form-label">
+                    👤 Trusted person's name
+                </label>
+
+                <input
+                    type="text"
+                    id="trustedName"
+                    class="trip-input"
+                    placeholder="Example: Mother"
+                >
+
+                <!-- TRUSTED PHONE -->
+                <label for="trustedPhone" class="form-label">
+                    📞 Trusted person's phone
+                </label>
+
+                <input
+                    type="tel"
+                    id="trustedPhone"
+                    class="trip-input"
+                    placeholder="Example: 9876543210"
+                >
+
+                <!-- TRACKING CODE -->
+                <div class="code-title">
+                    Your Tracking Code
+                </div>
+
+                <div class="code" id="trackingCode">
+                    Loading...
+                </div>
+
+                <p class="code-info">
+                    Share this code with your trusted person.
+                </p>
+
+                <!-- TIMER -->
+                <div class="timer" id="countdown">
+                    ⏱️ Trip not started
+                </div>
+
+                <!-- START TRIP -->
+                <button
+                    type="button"
+                    class="start-btn large-btn"
+                    id="startButton"
+                    onclick="startSafeTrip()"
+                >
+                    📍 Start Safe Trip
+                </button>
+
+                <!-- LOCATION STATUS -->
+                <p
+                    id="locationStatus"
+                    class="location-status"
+                    role="status"
+                ></p>
+
+                <!-- MAP -->
+                <div id="map"></div>
+
+                <!-- SAFETY CHECK-IN -->
+                <div class="safety-checkin">
+
+                    <h2>🛡️ Safety Check-in</h2>
+
+                    <p>
+                        Are you safe? Let your trusted person know
+                        that everything is okay.
+                    </p>
+
+                    <div class="safety-buttons">
+
+                        <button
+                            type="button"
+                            class="safe-button"
+                            onclick="confirmSafe()"
+                        >
+                            🟢 I'm Safe
+                        </button>
+
+                        <button
+                            type="button"
+                            class="danger-button"
+                            onclick="showEmergencyOptions()"
+                        >
+                            🚨 I'm in Danger
+                        </button>
+
+                    </div>
+
+                    <!-- SAFETY STATUS -->
+                    <p
+                        id="safetyStatus"
+                        class="safety-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 KIVE | Stay Safe, Stay Connected</p>
+    </footer>
+
+    <!-- LEAFLET MAP LIBRARY -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- FIREBASE LIBRARIES -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+
+    <!-- YOUR PROJECT JAVASCRIPT -->
+    <script src="./script.js"></script>
+
+</body>
+</html>
